@@ -1,5 +1,10 @@
 # Histórico documental — Go Simulator
 
+## GO-SIM 1.3.2 · 11/12/2026
+
+- O CI usa checkout 7.0.1 e setup-go 7.1.0, com runtime Node.js 24 para as ações.
+- Os jobs seguem instalando o Go definido em `go.mod` e executam testes, `go vet` e compilação com cache de módulos.
+
 ## GO-SIM 1.3.1 · 10/12/2026
 
 - Valida os quatro nomes de tópicos Kafka antes de conectar aos serviços. Entrada, frete, simulação e DLQ exigem destinos distintos. Os padrões continuam `route`, `freight`, `simulation` e `route-dlq`.
