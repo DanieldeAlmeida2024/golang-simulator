@@ -19,6 +19,28 @@ func TestServicoRecusaConfigSemMongoURI(t *testing.T) {
     }
 }
 
+func TestServicoRecusaTopicosKafkaRepetidos(t *testing.T) {
+    variables := []string{
+        "KAFKA_ROUTE_TOPIC", "KAFKA_FREIGHT_TOPIC", "KAFKA_SIMULATION_TOPIC", "KAFKA_DLQ_TOPIC",
+    }
+    for i, first := range variables {
+        for _, second := range variables[i+1:] {
+            t.Run(first+"/"+second, func(t *testing.T) {
+                t.Setenv("MONGO_URI", "uri-invalida-para-teste")
+                for _, variable := range variables {
+                    t.Setenv(variable, "")
+                }
+                t.Setenv(first, "topico-compartilhado")
+                t.Setenv(second, "topico-compartilhado")
+                err := run()
+                if err == nil || !strings.Contains(err.Error(), first) || !strings.Contains(err.Error(), second) {
+                    t.Fatalf("esperava erro indicando as duas variáveis em conflito: %v", err)
+                }
+            })
+        }
+    }
+}
+
 func TestGetEnvUsaFallbackParaVazio(t *testing.T) {
     t.Setenv("GO_SIM_TEST", "")
     if getEnv("GO_SIM_TEST", "padrao") != "padrao" {

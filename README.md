@@ -31,10 +31,13 @@ KAFKA_BROKER=127.0.0.1:9092
 KAFKA_ROUTE_TOPIC=route
 KAFKA_FREIGHT_TOPIC=freight
 KAFKA_SIMULATION_TOPIC=simulation
+KAFKA_DLQ_TOPIC=route-dlq
 KAFKA_GROUP_ID=route-group
 ```
 
 `MONGO_URI` é **obrigatória** e não existe mais URL com credenciais de exemplo embutida no binário. Guarde senhas fora do repositório. A execução real exige Kafka e MongoDB acessíveis. O `compose.yaml` usa `../mongodb` e `../kafka`, portanto **um clone isolado não sobe a stack** sem essas pastas irmãs.
+
+Use nomes distintos nos quatro tópicos Kafka. Se duas variáveis apontarem para o mesmo tópico, o simulador identifica o par e encerra a inicialização antes de conectar ao MongoDB ou ao Kafka.
 
 ```bash
 go run ./cmd/simulator
