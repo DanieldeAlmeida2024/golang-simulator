@@ -1,5 +1,10 @@
 # Histórico documental — Go Simulator
 
+## GO-SIM 1.3.1 · 10/12/2026
+
+- Valida os quatro nomes de tópicos Kafka antes de conectar aos serviços. Entrada, frete, simulação e DLQ exigem destinos distintos. Os padrões continuam `route`, `freight`, `simulation` e `route-dlq`.
+- O caso GO-U17 cobre os seis pares em uma execução isolada.
+
 ## GO-SIM 1.3.0 · 24/11/2026
 
 - Os produtores de frete, simulação e DLQ agora aguardam confirmação Kafka com `RequireAll`.

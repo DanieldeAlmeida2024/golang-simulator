@@ -34,3 +34,4 @@ O sistema entrega mensagens **pelo menos uma vez** e pode repetir eventos. Repro
 
 - **RNF10:** usar publicação Kafka síncrona e `RequireAll` nos tópicos de frete, simulação e DLQ.
 - **RNF11:** preservar o offset de origem quando a publicação falhar. Erros transitórios permanecem no fluxo de reprocessamento.
+- **RNF12:** exigir tópicos distintos para entrada, frete, simulação e DLQ. Validar a configuração antes de abrir conexões.

@@ -38,9 +38,17 @@ func run() error {
     kafkaSimulationTopic := getEnv("KAFKA_SIMULATION_TOPIC", "simulation")
     kafkaGroupID := getEnv("KAFKA_GROUP_ID", "route-group")
     kafkaDLQTopic := getEnv("KAFKA_DLQ_TOPIC", "route-dlq")
-    if kafkaDLQTopic == kafkaRouteTopic || kafkaDLQTopic == kafkaFreightTopic ||
-        kafkaDLQTopic == kafkaSimulationTopic {
-        return errors.New("KAFKA_DLQ_TOPIC deve ser diferente dos tópicos de entrada e saída")
+    topicVariables := make(map[string]string, 4)
+    for _, topic := range []struct{ variable, name string }{
+        {"KAFKA_ROUTE_TOPIC", kafkaRouteTopic},
+        {"KAFKA_FREIGHT_TOPIC", kafkaFreightTopic},
+        {"KAFKA_SIMULATION_TOPIC", kafkaSimulationTopic},
+        {"KAFKA_DLQ_TOPIC", kafkaDLQTopic},
+    } {
+        if previous, exists := topicVariables[topic.name]; exists {
+            return fmt.Errorf("%s e %s devem apontar para tópicos Kafka diferentes", previous, topic.variable)
+        }
+        topicVariables[topic.name] = topic.variable
     }
 
     connectCtx, cancelConnect := context.WithTimeout(ctx, 10*time.Second)

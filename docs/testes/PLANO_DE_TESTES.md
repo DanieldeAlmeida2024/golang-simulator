@@ -65,3 +65,5 @@ Testes isolados com callbacks, sem Kafka/Mongo reais. Duplicação da DLQ em cra
 ## GO-SIM 1.3.0 — configuração das publicações
 
 **GO-U16:** os produtores de frete, simulação e DLQ usam `RequireAll` e modo síncrono. O cenário `TestKafkaWriterExigeConfirmacaoSincrona` valida a configuração sem broker. Os testes GO-DLQ verificam separadamente a ordem entre publicação e commit e o comportamento em caso de erro.
+
+**GO-U17:** `TestServicoRecusaTopicosKafkaRepetidos` cobre os seis pares de tópicos. A inicialização deve indicar as duas variáveis que colidem antes de processar a URI do MongoDB ou conectar ao Kafka.
